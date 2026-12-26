@@ -1,0 +1,43 @@
+# Makes a new project with this style and builds its report, so you can look at
+# the PDF at the bottom of the workflow's page before you give the style a version.
+name: Test
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ github.repository_owner }}/smia
+          path: smia
+      - uses: actions/checkout@v7
+        with:
+          path: smia/styles/this
+      - uses: astral-sh/setup-uv@v10.4.2
+
+      - name: Install LaTeX
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends \
+            texlive-xetex texlive-latex-extra texlive-science texlive-pictures fonts-liberation
+
+      - name: Make a project with this style
+        run: |
+          echo 'this = "styles/this"' > smia/styles.toml
+          uv run smia/smia.py new trial --style this --license MIT --holder Test
+          cd trial
+          uv run .smia/add.py tex report
+          uv run .smia/build.py
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: report
+          path: trial/latex/report/build/report.pdf

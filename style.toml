@@ -1,0 +1,22 @@
+# A neutral look for trying smia. It belongs to nobody.
+
+[organisation]
+name = "Test style"
+affiliation = "Not a real organisation"
+contact = "nobody@example.com"
+
+# Files in this folder.
+[logos]
+full = "logo-full.png"
+symbol = "logo-symbol.png"
+
+[colors]
+primary = "1F6B4E"    # links, table headers
+accent = "2E8B8B"
+highlight = "E0A030"
+tint = "EAF1F8"       # every other table row
+rule = "C0C8D0"
+
+# The first font that is installed is used.
+[font]
+main = ["Arial", "Liberation Sans"]
